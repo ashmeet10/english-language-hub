@@ -7,6 +7,7 @@
     <title>Navi’s Word Adventures · Wordwood</title>
     <link rel="icon" href="assets/navi.svg">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="scene.css">
     <script type="module" src="app.js"></script>
   </head>
   <body>
@@ -32,10 +33,26 @@
           <svg aria-hidden="true"><use href="assets/art.svg#arrow"/></svg>
         </button>
       </div>
-      <div class="greeting">
-        <img src="assets/navi.svg" alt="Navi, a smiling Sikh child in a blue patka, waving hello">
-        <div>Hi, I’m Navi!</div>
-      </div>
+      <button class="greeting" aria-label="Say hello to Navi">
+        <img src="assets/navi.svg" alt="">
+        <span aria-live="polite">Hi, I’m Navi!</span>
+      </button>
+      <svg class="butterfly" viewBox="0 0 60 52" aria-hidden="true">
+        <g stroke="#482952" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M30 40V19m0 0q-1-10-8-13m8 13q1-10 8-13" fill="none"/>
+          <g class="wings" fill="currentColor">
+            <path d="M30 26C6-10-8 21 14 29 0 46 23 51 30 35 37 51 60 46 46 29 68 21 54-10 30 26Z"/>
+            <path d="M14 29l10 1m22-1-10 1"/>
+            <path stroke="#fff4ad" stroke-width="5" d="M12 18l3 2m33-2-3 2"/>
+          </g>
+        </g>
+      </svg>
+      <button id="motion" class="pill" aria-label="Pause animation">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/>
+          <path class="play" d="M6 3l15 9-15 9z"/>
+        </svg>
+      </button>
     </template>
     <dialog aria-labelledby="joke-title">
       <form method="dialog"><button class="close" aria-label="Close joke">×</button></form>

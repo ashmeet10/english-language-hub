@@ -2,6 +2,21 @@ import { trails } from './content/trails.js'
 import { play, progress } from './player.js'
 import { art, main, show } from './screen.js'
 
+// Inline the two local illustrations so CSS can animate their individual parts.
+// The original images stay in place if the artwork cannot be loaded.
+async function illustration(path) {
+  const response = await fetch(path)
+  if (!response.ok) throw new Error(`Cannot load ${path}: ${response.status}`)
+  const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml').documentElement
+  if (svg.localName !== 'svg') throw new Error(`Invalid illustration: ${path}`)
+  svg.setAttribute('aria-hidden', 'true')
+  return svg
+}
+
+const landscape = document.querySelector('.landscape')
+illustration('assets/wordwood.svg').then(svg => landscape.replaceChildren(svg)).catch(console.error)
+const navi = illustration('assets/navi.svg')
+
 function setSky() {
   const hour = new Date().getHours()
   document.documentElement.dataset.time = hour < 6 || hour >= 20 ? 'night'
@@ -11,6 +26,28 @@ function setSky() {
 function home() {
   show('home', document.querySelector('#welcome').innerHTML)
   main.querySelector('.choose').onclick = chooseTrail
+  const greeting = main.querySelector('.greeting')
+  navi.then(svg => greeting.querySelector('img').replaceWith(svg)).catch(console.error)
+  const messages = ['Ahoy, friend!', 'Spot a boat?', 'All aboard!', 'Hi, I’m Navi!']
+  let message = 0
+  greeting.onclick = () => {
+    greeting.querySelector('span').textContent = messages[message]
+    message = (message + 1) % messages.length
+    for (const wave of greeting.querySelector('.wave')?.getAnimations() ?? []) {
+      if (wave.playState === 'running') wave.currentTime = 0
+    }
+  }
+  const motion = main.querySelector('#motion')
+  function labelMotion() {
+    const paused = document.documentElement.hasAttribute('data-paused')
+    motion.title = paused ? 'Play animation' : 'Pause animation'
+    motion.setAttribute('aria-label', motion.title)
+  }
+  labelMotion()
+  motion.onclick = () => {
+    document.documentElement.toggleAttribute('data-paused')
+    labelMotion()
+  }
 }
 
 function chooseTrail() {

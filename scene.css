@@ -1,0 +1,118 @@
+#motion {
+  position: absolute;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  right: clamp(16px, 3vw, 44px);
+  width: 46px;
+  padding: 0;
+}
+#motion svg { width: 22px; }
+[data-paused] .pause, :root:not([data-paused]) .play { display: none; }
+.butterfly {
+  position: absolute;
+  width: clamp(34px, 4vw, 60px);
+  height: auto;
+  bottom: 14%;
+  right: 12%;
+  pointer-events: none;
+  color: #ff8548;
+  transform: rotate(-19deg);
+}
+.wings { transform-origin: center; }
+[data-time="night"] .butterfly {
+  color: #a5fdf4;
+  filter: drop-shadow(0 0 7px #95fff7);
+}
+@media (max-aspect-ratio: 3/4) {
+  .butterfly { top: 14%; right: 17%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #motion { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-page="home"] .clouds { animation: drift 23s ease-in-out -7s infinite alternate; }
+  [data-page="home"] .clouds.high { animation-duration: 34s; animation-delay: -18s; }
+  [data-page="home"] .gulls { animation: glide 12s ease-in-out -3s infinite alternate; }
+  [data-page="home"] .ripples use { animation: shimmer 4s ease-in-out infinite alternate; }
+  [data-page="home"] .ripples use:nth-child(even) { animation-delay: -4s; }
+  [data-page="home"] .ripples use:nth-child(3n) { animation-delay: -2s; }
+  [data-page="home"] .sail {
+    --distance: 146px;
+    transform-box: fill-box;
+    transform-origin: 50% 90%;
+    animation: sail 17s ease-in-out -3s infinite alternate, bob 3.4s ease-in-out infinite;
+  }
+  [data-page="home"] .sail.far { --distance: -102px; animation-duration: 21s, 4s; animation-delay: -9s, -2s; }
+  [data-page="home"] .sail.near { --distance: -125px; animation-duration: 15s, 3s; animation-delay: -4s, -1s; }
+  .wave { transform-origin: 264px 264px; animation: wave 9s ease-in-out infinite; }
+  .blink { transform-origin: 137px 193px; animation: blink 5.3s ease-in-out infinite; }
+  .butterfly { animation: flutter 10s ease-in-out infinite; }
+  .wings { animation: flap .65s ease-in-out infinite alternate; }
+  .welcome h1::before, .welcome h1::after { animation: sparkle 5s ease-in-out infinite; }
+  .welcome h1::after { animation-delay: -2.5s; }
+  [data-page="home"][data-time="night"] .stars { animation: twinkle 4.5s ease-in-out infinite alternate; }
+  [data-page="home"]:is([data-time="evening"], [data-time="night"]) .landscape::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 31.5%;
+    left: 48%;
+    width: 33.5%;
+    height: 18%;
+    background: linear-gradient(90deg, transparent, #fff6a67a);
+    clip-path: polygon(0 0, 100% 46%, 100% 54%, 0 100%);
+    transform-origin: right center;
+    animation: beacon 9s ease-in-out infinite;
+  }
+  :is([data-paused], :root:has(dialog[open])) :is(.world, .greeting, .welcome) *,
+  :is([data-paused], :root:has(dialog[open])) :is(.butterfly, .wings),
+  :is([data-paused], :root:has(dialog[open])) :is(.landscape, .welcome h1)::before,
+  :is([data-paused], :root:has(dialog[open])) .welcome h1::after {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes drift {
+  from { transform: translateX(-78px); }
+  to { transform: translateX(112px); }
+}
+@keyframes glide {
+  0% { transform: translate(-80px, 8px); }
+  52% { transform: translate(16px, -32px); }
+  100% { transform: translate(100px, -12px); }
+}
+@keyframes shimmer {
+  from { opacity: .25; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(16px); }
+}
+@keyframes sail { to { translate: var(--distance) 0; } }
+@keyframes bob {
+  0%, 100% { transform: translateY(2px) rotate(-2deg); }
+  50% { transform: translateY(-4px) rotate(3deg); }
+}
+@keyframes wave {
+  0%, 19%, 100% { transform: rotate(0); }
+  4%, 12% { transform: rotate(16deg); }
+  8%, 16% { transform: rotate(-6deg); }
+}
+@keyframes blink {
+  0%, 52%, 56%, 100% { transform: scaleY(1); }
+  54% { transform: scaleY(.06); }
+}
+@keyframes sparkle {
+  0%, 24%, 100% { scale: 1; rotate: 0deg; }
+  12% { scale: 1.17; rotate: 15deg; }
+}
+@keyframes twinkle { to { opacity: .46; } }
+@keyframes flap { to { transform: scaleX(.38); } }
+@keyframes flutter {
+  0%, 100% { transform: translate(0, 0) rotate(-19deg); }
+  26% { transform: translate(-7vw, -2vh) rotate(-12deg); }
+  57% { transform: translate(-4vw, 1vh) rotate(16deg); }
+  83% { transform: translate(3vw, -1vh) rotate(10deg); }
+}
+@keyframes beacon {
+  0%, 100% { transform: rotate(14deg) scaleX(.3); opacity: 0; }
+  40% { transform: rotate(-6deg) scaleX(1); opacity: .94; }
+  74% { transform: rotate(-17deg) scaleX(.6); opacity: 0; }
+}

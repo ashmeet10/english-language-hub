@@ -62,14 +62,18 @@
       <path d="M0 0h49m18 0h6m-55 11h14m75-6h30"/>
     </g>
   </defs>
-  <use xlink:href="#puff" x="-65" y="155"/>
-  <use xlink:href="#puff" transform="translate(257 245) scale(.45)"/>
-  <use xlink:href="#puff" transform="translate(1030 182) scale(.53)"/>
-  <use xlink:href="#puff" transform="translate(1210 270) scale(1.15)"/>
-  <use xlink:href="#puff" transform="translate(755 77) scale(.43)" opacity=".55"/>
-  <use xlink:href="#puff" transform="translate(386 424) scale(.65)" opacity=".72"/>
+  <g class="clouds">
+    <use xlink:href="#puff" x="-65" y="155"/>
+    <use xlink:href="#puff" transform="translate(1210 270) scale(1.15)"/>
+    <use xlink:href="#puff" transform="translate(755 77) scale(.43)" opacity=".55"/>
+  </g>
+  <g class="clouds high">
+    <use xlink:href="#puff" transform="translate(257 245) scale(.45)"/>
+    <use xlink:href="#puff" transform="translate(1030 182) scale(.53)"/>
+    <use xlink:href="#puff" transform="translate(386 424) scale(.65)" opacity=".72"/>
+  </g>
   <path fill="#fffdf0" opacity=".66" d="M0 450q67-91 172-39 54-63 163-9 50-23 110 48 80-29 114 43 101 4 144 60 51-74 161-57 32-74 130-55 59-113 190-28 140-105 256-63v260H0Z"/>
-  <g fill="none" stroke="#357493" stroke-linecap="round" stroke-width="5">
+  <g class="gulls" fill="none" stroke="#357493" stroke-linecap="round" stroke-width="5">
     <path d="M222 304q18-7 30 11q5-19 25-20m-103 52q13-4 22 7q6-14 18-13m772 5q12-8 25 4q1-16 16-19"/>
   </g>
   <path fill="#81c6cc" d="M0 527L157 383q17-16 36 3l122 125 75-66q18-13 34 2l133 100q115-44 175 3l135-72q21-12 41 1l34 24 144-123q21-14 42 5l128 93 126-112 58 63v175H0Z"/>
@@ -78,15 +82,15 @@
   <path fill="#83d28c" d="M0 490Q289 421 527 553L658 577H0ZM785 582Q968 466 1178 523L1440 423V584Z"/>
   <path fill="url(#sea)" d="M0 574H1440V900H0Z"/>
   <path fill="#fffec6" d="M0 572h1440v5H0Z"/>
-  <g opacity=".76">
+  <g class="ripples" opacity=".76">
     <use xlink:href="#ripple" x="553" y="597"/><use xlink:href="#ripple" x="810" y="616"/>
     <use xlink:href="#ripple" x="449" y="676"/><use xlink:href="#ripple" x="764" y="723"/>
     <use xlink:href="#ripple" x="987" y="687"/><use xlink:href="#ripple" x="594" y="773"/>
     <use xlink:href="#ripple" x="938" y="820"/>
   </g>
-  <use xlink:href="#boat" transform="translate(852 601) scale(.31)"/>
-  <use xlink:href="#boat" transform="translate(695 703) rotate(-4) scale(.88)"/>
-  <use xlink:href="#boat" transform="translate(1072 752) scale(-.48 .48)"/>
+  <g class="sail far"><use xlink:href="#boat" transform="translate(852 601) scale(.31)"/></g>
+  <g class="sail"><use xlink:href="#boat" transform="translate(695 703) rotate(-4) scale(.88)"/></g>
+  <g class="sail near"><use xlink:href="#boat" transform="translate(1072 752) scale(-.48 .48)"/></g>
   <path fill="#d4fcde" d="M0 615Q427 586 565 622Q570 637 407 639L0 690ZM924 640Q1071 608 1440 641V674Q955 664 924 640"/>
   <path fill="url(#rock)" d="M0 540L507 582L534 619L449 629L0 646ZM960 636l27-45 292-37 161 21v89L1078 656Z"/>
   <path fill="#875866" d="M1013 629l32-16 24 38-56-10ZM1100 652l19-53 35 34 14-23 28 42ZM1250 657l37-60 26 65Z"/>

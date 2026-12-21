@@ -8,7 +8,9 @@ Choose **Mystery Harbour** to solve punctuation puzzles or write and revise a se
 
 From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1` and open [localhost:8000](http://localhost:8000/). Use an HTTP server rather than opening `index.html` directly, because the app uses JavaScript modules. There is no build, installation or API key. GitHub Pages serves the root of `main`.
 
-The sky uses the browser's local clock, not location. Each activity shuffles its own challenges once per run. Returning home or changing activities pauses a challenge. Continuing discards the current response; refreshing the page clears all runs and drafts. There are no accounts, analytics, storage calls or writing submissions.
+The sky uses the browser's local clock, not location. Tap Navi on the home page to say hello. The bottom-right button pauses or resumes the harbour animation. The scene stays still during practice and when the device requests reduced motion.
+
+Each activity shuffles its own challenges once per run. Returning home or changing activities pauses a challenge. Continuing discards the current response; refreshing the page clears all runs and drafts. There are no accounts, analytics, storage calls or writing submissions.
 
 ## How to add the next trail
 
