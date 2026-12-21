@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-GB" data-page="home">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#a6e7ff">
+    <title>Navi’s Word Adventures · Wordwood</title>
+    <link rel="icon" href="assets/navi.svg">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <div class="world" aria-hidden="true">
+      <div class="stars"></div>
+      <div class="sun"></div>
+      <div class="landscape"><img src="assets/wordwood.svg" alt=""></div>
+    </div>
+    <header>
+      <div class="brand"><svg aria-hidden="true"><use href="assets/art.svg#book"/></svg>Wordwood</div>
+      <button id="jokes" class="pill"><svg aria-hidden="true"><use href="assets/art.svg#jar"/></svg>Joke jar</button>
+      <button id="home" class="pill" hidden><svg aria-hidden="true"><use href="assets/art.svg#home"/></svg>Home</button>
+    </header>
+    <main tabindex="-1">
+      <noscript>Turn on JavaScript to explore Wordwood with Navi.</noscript>
+    </main>
+    <template id="welcome">
+      <div class="welcome">
+        <h1><span>Navi’s Word</span> <span>Adventures</span></h1>
+        <button class="primary choose">
+          <svg aria-hidden="true"><use href="assets/art.svg#compass"/></svg>
+          Choose a trail
+          <svg aria-hidden="true"><use href="assets/art.svg#arrow"/></svg>
+        </button>
+      </div>
+      <div class="greeting">
+        <img src="assets/navi.svg" alt="Navi, a smiling Sikh child in a blue patka, waving hello">
+        <div>Hi, I’m Navi!</div>
+      </div>
+    </template>
+    <dialog aria-labelledby="joke-title">
+      <form method="dialog"><button class="close" aria-label="Close joke">×</button></form>
+      <svg class="illustration" aria-hidden="true"><use href="assets/art.svg#jar"/></svg>
+      <h2 id="joke-title"></h2>
+      <p id="punchline" aria-live="polite"></p>
+      <button class="primary" id="more"></button>
+    </dialog>
+  </body>
+</html>
